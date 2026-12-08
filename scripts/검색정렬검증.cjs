@@ -29,7 +29,8 @@ assert.equal(검색판정(pool('MP005'),'일',13*60).문구,'선택일 정기휴
 assert.equal(검색판정(pool('MP006'),'일',13*60).회차수,1);
 assert.equal(검색판정(pool('YC004'),'토',13*60).회차수,0);
 assert.equal(검색판정(pool('YC004'),'토',13*60).순위,1);
-assert.equal(검색판정(pool('YC005'),'화',14*60).회차수,1);
+// YC005 화·목·토 14:00은 청소년 전용이라 성인 시간표에서 뺐다(2026-12-08 공식 표 확인). 성인 회차는 평일 20:00 하나다.
+assert.equal(검색판정(pool('YC005'),'화',20*60).회차수,1);
 assert.equal(검색판정(pool('MP001'),'토',null).순위,0);
 const ordered=[...수영장].sort(검색비교);
 assert.equal(ordered[0].수영장ID,'MP001');
